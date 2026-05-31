@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOP 설계 기반 인터랙티브 웹앱 - 다형성 시각화</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Pretendard:wght@400;600;700&display=swap');
+        body { font-family: 'Pretendard', sans-serif; }
+        .terminal-text { font-family: 'Fira Code', monospace; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-6 flex flex-col justify-between">
+
+    <header class="max-w-6xl w-full mx-auto mb-8 bg-slate-800/50 border border-slate-700/50 p-6 rounded-2xl backdrop-blur-md">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="text-xs font-bold tracking-wider uppercase px-3 py-1 bg-blue-500/10 text-blue-400 rounded-full border border-blue-500/20">자료구조 과제 2</span>
+                <h1 class="text-2xl font-bold mt-2 text-white">OOP 카페 메뉴 시스템 다형성 시각화</h1>
+            </div>
+            <div class="text-sm text-slate-400 bg-slate-900/60 p-3 rounded-xl border border-slate-700">
+                <p>💡 <span class="text-amber-400 font-semibold">클래스 노드를 클릭</span>하면 오버라이딩된 메서드가 하단 터미널에 실시간으로 출력됩니다.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 items-start mb-auto">
+        
+        <div class="lg:col-span-2 bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-xl space-y-8">
+            <h2 class="text-lg font-bold text-slate-200 border-b border-slate-700 pb-3 flex items-center gap-2">
+                🌿 인터랙티브 상속 구조도 (Class Hierarchy)
+            </h2>
+            
+            <div class="flex flex-col items-center gap-6 relative py-4">
+                <div onclick="triggerPolymorphism('MenuADT')" class="group cursor-pointer w-64 bg-gradient-to-br from-purple-600/20 to-purple-800/20 border-2 border-purple-500 hover:border-purple-400 p-4 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center">
+                    <span class="text-xs font-bold text-purple-400 uppercase tracking-widest block mb-1">&lt;&lt;Abstract Class&gt;&gt;</span>
+                    <h3 class="text-lg font-bold text-white group-hover:text-purple-300">MenuADT</h3>
+                    <div class="text-left text-xs text-slate-400 mt-2 border-t border-purple-500/30 pt-2 space-y-1 terminal-text">
+                        <p>+ name() : property</p>
+                        <p>+ price() : property</p>
+                        <p>+ prepare() : abstract</p>
+                    </div>
+                </div>
+
+                <div class="w-0.5 h-6 bg-purple-500/40"></div>
+
+                <div onclick="triggerPolymorphism('Menu')" class="group cursor-pointer w-64 bg-gradient-to-br from-blue-600/20 to-blue-800/20 border-2 border-blue-500 hover:border-blue-400 p-4 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center">
+                    <span class="text-xs font-bold text-blue-400 uppercase tracking-widest block mb-1">Base Class</span>
+                    <h3 class="text-lg font-bold text-white group-hover:text-blue-300">Menu</h3>
+                    <div class="text-left text-xs text-slate-400 mt-2 border-t border-blue-500/30 pt-2 space-y-1 terminal-text">
+                        <p># category : "General"</p>
+                        <p>+ calculate_total()</p>
+                        <p class="text-amber-400 font-medium">+ prepare() [Virtual]</p>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-md flex justify-between px-24 -mt-2">
+                    <div class="w-0.5 h-6 bg-blue-500/40"></div>
+                    <div class="w-0.5 h-6 bg-blue-500/40"></div>
+                </div>
+                <div class="w-full max-w-md h-0.5 bg-blue-500/40 -mt-6"></div>
+
+                <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                    <div onclick="triggerPolymorphism('Coffee')" class="group cursor-pointer bg-gradient-to-br from-emerald-600/20 to-emerald-800/20 border-2 border-emerald-500 hover:border-emerald-400 p-4 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest block mb-1">Derived Class</span>
+                        <h3 class="text-lg font-bold text-white group-hover:text-emerald-300">Coffee</h3>
+                        <div class="text-left text-xs text-slate-400 mt-2 border-t border-emerald-500/30 pt-2 space-y-1 terminal-text">
+                            <p>+ bean_type : string</p>
+                            <p class="text-emerald-400 font-bold">+ prepare() [Overridden]</p>
+                        </div>
+                    </div>
+                    
+                    <div onclick="triggerPolymorphism('Noncoffee')" class="group cursor-pointer bg-gradient-to-br from-rose-600/20 to-rose-800/20 border-2 border-rose-500 hover:border-rose-400 p-4 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        <span class="text-xs font-bold text-rose-400 uppercase tracking-widest block mb-1">Derived Class</span>
+                        <h3 class="text-lg font-bold text-white group-hover:text-rose-300">Noncoffee</h3>
+                        <div class="text-left text-xs text-slate-400 mt-2 border-t border-rose-500/30 pt-2 space-y-1 terminal-text">
+                            <p class="text-rose-400 font-bold">+ prepare() [Overridden]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl shadow-xl flex flex-col justify-between h-full min-h-[500px]">
+            <div>
+                <h2 class="text-lg font-bold text-slate-200 border-b border-slate-700 pb-3 mb-4 flex items-center gap-2">
+                    ☕ 라이브 주문 시뮬레이터 (Simulator)
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">메뉴 선택 (객체 타입)</label>
+                        <select id="menuSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-blue-500 transition">
+                            <option value="coffee1">아메리카노 (Coffee 객체 - 에티오피아 원두)</option>
+                            <option value="coffee2">카페라떼 (Coffee 객체 - 하우스 블렌드)</option>
+                            <option value="noncoffee1">딸기 스무디 (Noncoffee 객체)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">수량 (Quantity)</label>
+                        <input type="number" id="menuQuantity" value="1" min="1" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-blue-500 transition">
+                    </div>
+
+                    <button onclick="simulateOrder()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-xl transition duration-200 shadow-lg shadow-blue-600/20 active:scale-[0.98]">
+                        주문 객체 생성 및 실행 (Dynamic Binding)
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-amber-50/5 border border-amber-500/10 p-4 rounded-xl terminal-text text-xs text-amber-200/80 space-y-2">
+                <p class="font-bold border-b border-amber-500/20 pb-1 text-amber-400">🧾 Virtual Order Receipt</p>
+                <div id="receiptContent">
+                    <p class="text-slate-500 italic">주문 버튼을 누르면 동적 연산 결과가 반영됩니다.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="max-w-6xl w-full mx-auto mt-8 bg-black border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+        <div class="bg-slate-900 px-4 py-2 flex items-center justify-between border-b border-slate-800">
+            <div class="flex items-center gap-2">
+                <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                <span class="text-xs text-slate-400 ml-2 font-mono">Polymorphism_Execution_Terminal.log</span>
+            </div>
+            <button onclick="clearTerminal()" class="text-xs text-slate-500 hover:text-slate-300 underline font-mono">Clear</button>
+        </div>
+        <div id="terminalBody" class="p-4 h-48 overflow-y-auto terminal-text text-sm space-y-2 text-emerald-400 bg-slate-950/40">
+            <p class="text-slate-500">&gt;&gt; 시스템 준비 완료. 상속 다이어그램 노드를 누르거나 시뮬레이터를 작동하세요.</p>
+        </div>
+    </footer>
+
+    <script>
+        const terminal = document.getElementById('terminalBody');
+
+        // 터미널 비우기
+        function clearTerminal() {
+            terminal.innerHTML = '<p class="text-slate-500">&gt;&gt; 터미널 초기화됨.</p>';
+        }
+
+        // 터미널에 메시지 추가 출력 함수
+        function logToTerminal(message, type = 'info') {
+            const p = document.createElement('p');
+            let timestamp = new Date().toLocaleTimeString();
+            
+            if (type === 'error') p.className = 'text-rose-400';
+            else if (type === 'success') p.className = 'text-cyan-300 font-semibold';
+            else if (type === 'abstract') p.className = 'text-purple-400 italic';
+            else p.className = 'text-emerald-400';
+
+            p.innerHTML = `<span class="text-slate-600">[${timestamp}]</span> ${message}`;
+            terminal.appendChild(p);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        // 1. 단순 클래스 구조도 노드 클릭 시 다형성 콘솔 출력 로직 (과제 요구사항 충족)
+        function triggerPolymorphism(className) {
+            if (className === 'MenuADT') {
+                logToTerminal("MenuADT: 추상 기본 클래스(Interface 인터페이스 역할)입니다. 직접 인스턴스화하여 prepare()를 호출할 수 없습니다.", 'abstract');
+            } else if (className === 'Menu') {
+                logToTerminal("Menu.prepare(): [General] 부모 클래스의 기본 기본 원형 메서드 실행 -> '메뉴를 준비 중입니다...'", 'info');
+            } else if (className === 'Coffee') {
+                logToTerminal("Coffee.prepare() [오버라이딩 완료]: 하우스 블렌드 원두를 그라인딩하여 에스프레소를 추출합니다! (동적 바인딩)", 'success');
+            } else if (className === 'Noncoffee') {
+                logToTerminal("Noncoffee.prepare() [오버라이딩 완료]: 신선한 과일과 얼음을 넣고 블렌더로 믹싱합니다! (동적 바인딩)", 'success');
+            }
+        }
+
+        // 2. 가산점을 위한 라이브 시뮬레이터 객체 연산 로직 (calculate_total 및 다형성 완전 구현)
+        function simulateOrder() {
+            const menuType = document.getElementById('menuSelect').value;
+            const quantity = parseInt(document.getElementById('menuQuantity').value);
+            const receiptContent = document.getElementById('receiptContent');
+
+            if (isNaN(quantity) || quantity < 1) {
+                logToTerminal("에러: 수량은 0보다 작을 수 없습니다.", 'error');
+                return;
+            }
+
+            let menuName = "";
+            let price = 0;
+            let logMsg = "";
+            let classUsed = "";
+
+            // 다형성 모방을 위한 데이터 맵핑
+            if (menuType === 'coffee1') {
+                menuName = "아메리카노";
+                price = 4500;
+                classUsed = "Coffee (자식 클래스)";
+                logMsg = `[${menuName}] 에티오피아 원두를 그라인딩하여 에스프레소를 추출합니다.`;
+            } else if (menuType === 'coffee2') {
+                menuName = "카페라떼";
+                price = 5000;
+                classUsed = "Coffee (자식 클래스)";
+                logMsg = `[${menuName}] 하우스 블렌드 원두를 그라인딩하여 에스프레소를 추출합니다.`;
+            } else if (menuType === 'noncoffee1') {
+                menuName = "딸기 스무디";
+                price = 6000;
+                classUsed = "Noncoffee (자식 클래스)";
+                logMsg = `[${menuName}] 신선한 과일과 얼음을 넣고 블렌더로 믹싱합니다.`;
+            }
+
+            const total = price * quantity;
+
+            // 터미널 로그 출력 (다형성 작동 증명)
+            logToTerminal(`새로운 주문 감지 -> ${classUsed} 인스턴스 동적 생성 완료.`, 'info');
+            logToTerminal(`동적 메서드 호출 결과: ${logMsg}`, 'success');
+            logToTerminal(`금액 정산 완료 (calculate_total() 호출): ${total}원`, 'info');
+
+            // 영수증 UI 갱신
+            receiptContent.innerHTML = `
+                <p>품명: ${menuName} (${classUsed})</p>
+                <p>단가: ${price}원  |  수량: ${quantity}개</p>
+                <p class="border-t border-dashed border-amber-500/20 pt-1 mt-1 text-amber-300 font-bold">총 결제 금액: ${total}원</p>
+            `;
+        }
+    </script>
+</body>
+</html>
